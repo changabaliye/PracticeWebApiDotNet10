@@ -2,7 +2,7 @@
 {
     public interface IEmployee
     {
-        public string GetEmployeeName(int employeeId);
+        string? GetEmployeeName(int employeeId);
 
     }
 }

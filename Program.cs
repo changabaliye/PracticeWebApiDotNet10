@@ -8,7 +8,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // Register your own services here.
-builder.Services.AddScoped<IEmployee, Employee>();
+
+builder.Services.AddScoped<IEmployee, EmployeeService>();
 
 var app = builder.Build();
 

@@ -5,25 +5,25 @@ namespace InterviewApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class EmployeeController : Controller
+    public class EmployeeController(IEmployee employeeService) : ControllerBase
     {
-        private readonly IEmployee _employeeService;
-        EmployeeController(IEmployee employeeService)
-        {
-            _employeeService = employeeService;
-        }
+        private readonly IEmployee _employeeService = employeeService;
 
-        [HttpGet("id:int")]
-        public ActionResult<string> GetEmployeeName(int employeeId)
+        [HttpGet("{employeeId:int}")]
+        public ActionResult<string?> GetEmployeeName(int employeeId)
         {
-            try
+            if(employeeId <= 0)
             {
-                return _employeeService.GetEmployeeName(employeeId);
-            }
-            catch(Exception ex)
+                return BadRequest("EmployeeId cant be less than or equal to zero");
+            } 
+
+            string? emloyeeName = _employeeService.GetEmployeeName(employeeId);
+            if(emloyeeName == null)
             {
-                return BadRequest(ex.Message);
+                return NotFound("Employee corresponding to this EmployeeId doesnt Exist");
             }
+
+            return Ok(emloyeeName);
         }
     }
 }
