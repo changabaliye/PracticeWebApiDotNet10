@@ -12,7 +12,7 @@
             {
                 logger.LogInformation(ex, "An exception occured while processing the request");
 
-                if (!context.Response.HasStarted) throw;
+                if (context.Response.HasStarted) throw;
 
                 int statusCode = ex switch
                 {
@@ -26,6 +26,7 @@
 
                 context.Response.Clear();
                 context.Response.StatusCode = statusCode;
+
                 await context.Response.WriteAsJsonAsync(new
                 {
                     statusCode,

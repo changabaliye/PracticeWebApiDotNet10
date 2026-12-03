@@ -1,10 +1,14 @@
 using InterviewApi.Contracts;
+using InterviewApi.Filters;
 using InterviewApi.Middleware;
 using InterviewApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<ActionLoggingFilter>();
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

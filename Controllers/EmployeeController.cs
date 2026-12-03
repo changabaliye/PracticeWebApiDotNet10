@@ -1,10 +1,12 @@
 ﻿using InterviewApi.Contracts;
+using InterviewApi.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InterviewApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [ServiceFilter(typeof(ActionLoggingFilter))]
     public class EmployeeController(IEmployeeService employeeService) : ControllerBase
     {
         private readonly IEmployeeService _employeeService = employeeService;
