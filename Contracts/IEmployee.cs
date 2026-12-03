@@ -1,6 +1,6 @@
 ﻿namespace InterviewApi.Contracts
 {
-    public interface IEmployee
+    public interface IEmployeeService
     {
         string? GetEmployeeName(int employeeId);
 

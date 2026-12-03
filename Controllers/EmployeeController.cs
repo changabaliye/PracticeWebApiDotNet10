@@ -5,12 +5,12 @@ namespace InterviewApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class EmployeeController(IEmployee employeeService) : ControllerBase
+    public class EmployeeController(IEmployeeService employeeService) : ControllerBase
     {
-        private readonly IEmployee _employeeService = employeeService;
+        private readonly IEmployeeService _employeeService = employeeService;
 
         [HttpGet("{employeeId:int}")]
-        public ActionResult<string?> GetEmployeeName(int employeeId)
+        public ActionResult<string> GetEmployeeName(int employeeId)
         {
             if(employeeId <= 0)
             {
@@ -23,7 +23,7 @@ namespace InterviewApi.Controllers
                 return NotFound("Employee corresponding to this EmployeeId doesnt Exist");
             }
 
-            return Ok(emloyeeName);
+            return emloyeeName;
         }
     }
 }

@@ -1,4 +1,5 @@
 using InterviewApi.Contracts;
+using InterviewApi.Middleware;
 using InterviewApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,7 +10,7 @@ builder.Services.AddSwaggerGen();
 
 // Register your own services here.
 
-builder.Services.AddScoped<IEmployee, EmployeeService>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
 var app = builder.Build();
 
@@ -20,6 +21,7 @@ if (app.Environment.IsDevelopment())
 }
 
 // Add your custom middleware here.
+app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();

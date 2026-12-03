@@ -2,7 +2,7 @@
 
 namespace InterviewApi.Services
 {
-    public class EmployeeService : IEmployee
+    public class EmployeeService : IEmployeeService
     {
         private Dictionary<int, string> employee = new() {
                 {1, "John" },
