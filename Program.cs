@@ -22,6 +22,7 @@ if (app.Environment.IsDevelopment())
 
 // Add your custom middleware here.
 app.UseMiddleware<RequestLoggingMiddleware>();
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
