@@ -1,6 +1,6 @@
 <h1>Employee Details</h1>
 <h2>Employee Name</h2>
-<input type="text" [value]="employeeName" placeholder="Enter employee name"/>
+<input type="text" [value]="employeeName" (input)="updateName($event)" placeholder="Enter employee name"/>
 <h2>Employee Email</h2>
 <input type="email" [(ngModel)]="employeeEmail" placeholder="Enter employee email"/>
 
@@ -18,5 +18,6 @@
 <input type="checkbox" [(ngModel)]="hideSaveButton" />
 <span>Hide Save button</span>
 <br>
-<button [class.hidden]="hideSaveButton">Save</button>
+<button [disabled]="hideSaveButton" (click)="saveButtonClick()">Save</button>
+<button (click)="resetEmployeeDetails()">Reset</button>
 
