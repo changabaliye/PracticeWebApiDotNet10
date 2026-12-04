@@ -6,12 +6,12 @@ namespace InterviewApi.Filters
     {
         public void OnActionExecuted(ActionExecutedContext context)
         {
-            logger.LogInformation($"{context.RouteData.Values["action"]!.ToString()} completed");
+            logger.LogInformation($"{context.RouteData.Values["action"]?.ToString()} completed");
         }
 
         public void OnActionExecuting(ActionExecutingContext context)
         {
-            string controllerName = context.RouteData.Values["controller"]!.ToString() ?? "Controller name not found";
+            string controllerName = context.RouteData.Values["controller"].ToString() ?? "Controller name not found";
             string actionName = context.RouteData.Values["action"]!.ToString() ?? "Action name not found";
 
             logger.LogInformation($"{controllerName} : {actionName}");

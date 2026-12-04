@@ -6,7 +6,7 @@ namespace InterviewApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [ServiceFilter(typeof(ActionLoggingFilter))]
+    //[ServiceFilter(typeof(ActionLoggingFilter))]
     public class EmployeeController(IEmployeeService employeeService) : ControllerBase
     {
         private readonly IEmployeeService _employeeService = employeeService;
